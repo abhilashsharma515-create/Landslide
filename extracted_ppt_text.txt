@@ -1,0 +1,152 @@
+=== ppt/slides/slide1.xml ===
+GG
+TITLE PAGE
+SMART INDIA HACKATHON 
+2026
+   Problem Statement ID – 
+SIH26001
+Problem Statement Title- 
+AI-BASED EARLY WARNING AND LANDSLIDE RISK MONITORING SYSTEM IN NER
+Theme- 
+DISASTER MANAGEMENT
+PS Category- 
+Software
+Team ID- 
+Team Name (Registered on portal)- 
+GEOVISION
+
+=== ppt/slides/slide2.xml ===
+IDEA TITLE
+@SIH Idea submission- Template
+GEOVISION
+Detailed explanation of the proposed solution
+Multi-Sensor IoT Edge Nodes: Low-cost, solar-powered field sensors (piezometers, tiltmeters, rain gauges) deployed at high-risk slopes to continuously track pore water pressure and ground movement.
+Instant Alert Pipeline: Automatically dispatches multi-channel alerts (SMS, WhatsApp, local sirens, IVRS) to control rooms and local communities in native languages.
+❖ 
+Proposed Solution:
+Detailed explanation of the proposed solution
+Multi-Sensor IoT Edge Nodes:
+ Low-cost, solar-powered field sensors (piezometers, tiltmeters, rain gauges) deployed at high-risk slopes to continuously track pore water pressure and ground movement.
+AI Risk Engine:
+ Spatial-Temporal Graph Neural Networks (ST-GNN) process local sensor telemetries alongside real-time satellite radar (ISRO/InSAR) data to compute slope vulnerability scores.
+Instant Alert Pipeline: 
+Automatically dispatches multi-channel alerts (SMS, WhatsApp, local sirens, IVRS) to control rooms and local comm
+unities in native languages.
+How it addresses the problem
+. 
+Replaces delayed manual terrain monitoring with 24/7 automated real-time tracking across rugged North Eastern terrains.
+. 
+Provides a critical 6–12 hour lead time prior to slope failure, allowing NDRF, BRO, and local authorities to execute timely evacuations and road closures.
+Innovation and uniqueness of the solution
+Offline LoRa-Mesh Network: Maintains uninterrupted communication and alert propagation during severe weather when local cellular networks fail.
+
+=== ppt/slides/slide3.xml ===
+Technologies to be used
+Methodology and process for implementation
+TECHNICAL APPROACH
+@SIH Idea submission- Template
+GEOVISION
+- 
+Hardware & IoT: 
+ ESP32/nRF microcontrollers with soil moisture, pore pressure, tilt and rainfall sensors, powered by solar LiFePO4 batteries and connected through LoRaWAN.
+- 
+AI & Programming:
+  Python and C/C++ for development, with PyTorch/TensorFlow for AI models and OpenCV for image-based feature extraction.
+- 
+Communication & Alerts:
+  GSM/5G and LoRa for data transmission, with WhatsApp, Firebase notifications and local sirens for emergency alerts.
+Data Acquisition & Sensor Deployment
+:
+Install IoT nodes at high-risk slopes along critical North-Eastern road corridors (e.g., NH-44, Sikkim/Meghalaya routes).
+Source Data Fusion:
+Combine real-time ground sensor streams with ISRO/Sentinel-1 satellite InSAR displacement maps and Digital Elevation Models (DEM).
+AI Risk Engine & Feature Processing
+:
+Run Spatial-Temporal Graph Neural Networks (ST-GNN) to compute real-time Safety Factor indices based on slope physics, soil saturation, and tilt velocity.
+
+=== ppt/slides/slide4.xml ===
+Potential challenges and risks
+Environmental Damage:
+ High risk of sensor degradation or physical destruction from severe weather, flash floods, or minor soil slippage.
+Network Outages:
+ Cellular grid failures during heavy mountain rainstorms.
+False Alarms:
+ Sensor noise or inaccurate ML predictions leading to warning fatigue among local communities.
+1. 
+Data Issues →
+ Use multiple data sources and clean missing/noisy data.
+2. 
+Remote Areas
+ 
+→
+ Use satellite images, drones and IoT sensors.
+3. 
+Model Accuracy →
+ Train and validate AI models with historical data.
+4. 
+Real-Time Alerts
+ 
+→ 
+Use edge computing for faster processing.
+5. 
+Poor Connectivity →
+ Use offline storage, LoRa/4G/5G and solar powered sensors.
+6. 
+Technology Integration →
+ Integrate AI, GIS, IoT and cloud platforms.
+FEASIBILITY AND VIABILITY
+@SIH Idea submission- Template
+GEOVISION
+Feasibility Analysis
+- 
+Technical:
+ Uses low-cost, commercially available IoT sensors and open-source satellite data.
+- 
+Operational
+: Solar-powered edge nodes enable autonomous monitoring in remote areas.
+- 
+Scalability:
+ Modular design allows easy deployment across high-risk roads and regions in NER.
+- 
+Cost-Effective:
+ Uses open-source tools and low-power hardware to reduce deployment costs.
+Strategies for overcoming these challenges
+
+=== ppt/slides/slide5.xml ===
+IMPACT AND BENEFITS
+@SIH Idea submission- Template
+GEOVISION
+Potential impact on the target audience
+Local Himalayan Communities:
+ Protects vulnerable mountain populations across North Eastern states by providing 6–12 hours of early evacuation warnings.
+Disaster Response Agencies (NDRF / SDMAs):
+ Delivers actionable, real-time risk heatmaps to optimize emergency resource deployment and speed up rescue ops.
+Infrastructure & Patrol Authorities (BRO / Indian Railways):
+ Enables proactive highway and railway blockages along critical corridors (e.g., NH-44, Sikkim/Meghalaya routes) to prevent transport fatalities.
+Benefits of the solution (social, economic, environmental, etc.)
+Social:
+ Directly reduces mortality and injury rates from catastrophic slope failures while empowering remote villages with localized alert sirens and regional language SMS/WhatsApp updates.
+Economic:
+ Prevents millions in vehicle loss, supply chain disruptions, and emergency road reconstruction costs by enabling timely hazard mitigation.
+Environmental:
+ Offers continuous terrain tracking to help conservationists monitor soil erosion patterns and deforestation risks in fragile North Eastern ecosystems.
+
+=== ppt/slides/slide6.xml ===
+RESEARCH  AND REFERENCES
+@SIH Idea submission- Template
+GEOVISION
+R
+ESEARCH AND REFERENCES
+Details / Links of the reference and research work
+Geological Survey of India (GSI) Portal:
+National Landslide Susceptibility Mapping (NLSM) Project
+ISRO Bhuvan Geoportal:
+ISRO Bhuvan Disaster Services & Landslide Inventory
+ESA Sentinel Online:
+Copernicus Sentinel-1 InSAR Data Access
+National Disaster Management Authority (NDMA):
+NDMA Guidelines for Landslide Hazard Management
+IEEE Xplore / ScienceDirect Research Publications:
+IEEE Xplore: Wireless Sensor Networks for Landslide Early Warning
+ScienceDirect: Physics-Informed Machine Learning for Slope Stability
+

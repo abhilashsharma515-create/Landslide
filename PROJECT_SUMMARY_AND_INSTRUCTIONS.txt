@@ -1,0 +1,111 @@
+================================================================================
+ GEOVISION AI - EARLY WARNING, EARTHQUAKE & LANDSLIDE DISASTER SYSTEM
+ SMART INDIA HACKATHON 2026 (SIH26001) - NORTH EASTERN REGION (NER)
+================================================================================
+
+PROJECT OVERVIEW:
+-----------------
+GEOVISION is an AI-powered early warning and disaster response web platform designed
+specifically for high-risk North Eastern Region corridors (e.g. NH-44, Meghalaya, 
+Sikkim, Mizoram, Nagaland, Assam, Manipur, Tripura, Arunachal Pradesh).
+
+It combines:
+1. Multi-Sensor IoT Telemetry Stream (Piezometer Pore Pressure, Ground Tiltmeter,
+   24h Accumulated Rainfall, Seismic Peak Ground Acceleration).
+2. Spatial-Temporal Graph Neural Network (ST-GNN) AI Risk Engine calculating real-time 
+   Safety Factor Index (Fs) and 6-12 hour early evacuation lead times.
+3. SOS Emergency Broadcast & Synthesized Audio Warning Siren for instant NDRF & SDMA dispatch.
+4. Community Disaster Incident Hub (SQLite Database Backend) where citizens can report 
+   landslides, rockfalls, earthquakes, mudslides, or road blockages with location coordinates,
+   severity, photos, and descriptions—instantly visible to all other citizens and rescue teams.
+5. Multi-Language Support Engine (English, Hindi, Assamese, Bengali, Manipuri, Bodo/Khasi)
+   with instant header language switching.
+6. Ultra-sleek design inspired by UI.png: Misty mountain hero background, glassmorphism card
+   overlays, glowing warning meters, and responsive layout.
+
+================================================================================
+ HOW TO RUN THIS PROJECT ON ANY LAPTOP / MACHINE
+================================================================================
+
+PREREQUISITES:
+--------------
+- Python 3.6 or higher installed (Standard Python library only!).
+- No external npm or pip installations required. Zero configuration friction!
+
+STEPS TO RUN:
+-------------
+1. Copy the entire 'SIH' folder to your new laptop/computer.
+2. Open terminal / command prompt inside the 'SIH' folder.
+3. Run the following command:
+
+      python server.py
+
+4. Open your web browser and navigate to:
+
+      http://localhost:8080
+
+================================================================================
+ FILE & DIRECTORY STRUCTURE
+================================================================================
+
+c:\Users\abhil\OneDrive\Desktop\SIH\
+│
+├── server.py                        # Python HTTP REST API Server & SQLite DB Engine
+├── disaster_reports.db              # SQLite Database storing community reports & SOS alerts
+├── SIH2026-IDEA-Presentation-Format.pptx # Original SIH Presentation File
+├── UI.png                           # Reference UI Mockup Design
+├── PROJECT_SUMMARY_AND_INSTRUCTIONS.txt  # This instructions file
+│
+└── public/                          # Frontend Static Web Application
+    ├── index.html                   # Responsive Web Application Structure & Layout
+    ├── css/
+    │   └── style.css                # Atmospheric Misty Mountain Styling (UI.png aesthetic)
+    └── js/
+        ├── i18n.js                  # Multi-language translation engine (6 languages)
+        ├── api.js                   # REST API Wrapper for backend CRUD operations
+        └── app.js                   # Core Map, Web Audio Siren, Telemetry & Form Controller
+
+================================================================================
+ KEY FEATURES & FUNCTIONALITY INCLUDED
+================================================================================
+
+1. EARTHQUAKE & LANDSLIDE TELEMETRY DASHBOARD:
+   - Displays real-time metrics across 5 high-risk North Eastern stations.
+   - Interactive simulation controls ("Simulate Rain Storm", "Simulate Seismic Tremor", "Reset Telemetry").
+
+2. SOS EMERGENCY DISPATCH & WEB AUDIO SIREN:
+   - 1-Touch SOS Emergency button.
+   - Synthesized Web Audio emergency alarm siren.
+   - Auto-captures GPS coordinates and sends distress alert to backend SQLite DB.
+
+3. COMMUNITY INCIDENT REPORTING SYSTEM (STORE & DISPLAY):
+   - Citizens can submit hazard reports (Type, Location, State, Severity, Description, Photo URL, Name, Contact).
+   - Stored persistently in SQLite database (`disaster_reports.db`).
+   - Stored reports are displayed on the Public Live Incident Wall and pinned on the Interactive GIS Radar Map.
+   - Upvote / Verification system for BRO & NDRF officers to verify reports.
+
+4. DYNAMIC MULTI-LANGUAGE SWITCHER:
+   - Select between English, Hindi (हिंदी), Assamese (অসমীয়া), Bengali (বাংলা), Manipuri (মৈতৈলোন), and Bodo/Khasi (বড়ো).
+   - Automatically translates UI text dynamically.
+
+5. ISRO INSAR SATELLITE RADAR FUSION:
+   - Displays spaceborne radar displacement telemetry and satellite coherence indicators.
+
+================================================================================
+ REST API ENDPOINTS SUMMARY (server.py)
+================================================================================
+- GET  /api/reports           -> Fetch all community disaster reports (JSON)
+- POST /api/reports           -> Submit new citizen disaster report (JSON)
+- POST /api/reports/:id/verify -> Increment verification badge count for a report
+- GET  /api/sensors           -> Fetch live IoT station telemetry data (JSON)
+- POST /api/sos               -> Log emergency SOS distress alert (JSON)
+- GET  /api/stats             -> Fetch system summary statistics (JSON)
+
+================================================================================
+ CREDITS & ACKNOWLEDGMENTS
+================================================================================
+Team: GEOVISION
+Problem Statement ID: SIH26001 (AI-Based Early Warning & Landslide Risk Monitoring System in NER)
+Theme: Disaster Management
+Smart India Hackathon 2026
+================================================================================

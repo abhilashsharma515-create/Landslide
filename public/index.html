@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GEOVISION AI - Early Warning, Earthquake & Landslide Monitoring System</title>
+  <meta name="description" content="AI-Based Early Warning, Earthquake Telemetry, SOS Emergency Dispatch & Crowd-Sourced Disaster Monitoring System for North East India (SIH 2026).">
+
+  <!-- Custom Styling matching UI.png -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Leaflet GIS Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+
+  <!-- Top Navigation Bar inspired by UI.png Header -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="brand-logo">
+      <span>GEOVISION</span>
+      <span class="brand-badge">SIH2026</span>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#hero" class="active" data-i18n="nav_overview">OVERVIEW</a></li>
+      <li><a href="#telemetry" data-i18n="nav_sensors">EARTHQUAKE & SENSOR AI</a></li>
+      <li><a href="#mapSection" data-i18n="nav_map">LIVE RISK MAP</a></li>
+      <li><a href="#community" data-i18n="nav_community">COMMUNITY REPORTS</a></li>
+      <li><a href="#isroSection" data-i18n="nav_isro">ISRO INSAR</a></li>
+    </ul>
+
+    <div class="nav-controls">
+      <!-- Language Switcher Selector -->
+      <select id="langSelect" class="lang-selector" aria-label="Select Language">
+        <option value="en">English</option>
+        <option value="hi">हिंदी (Hindi)</option>
+        <option value="as">অসমীয়া (Assamese)</option>
+        <option value="bn">বাংলা (Bengali)</option>
+        <option value="mn">মৈতৈলোন (Manipuri)</option>
+        <option value="bo">বড়ো / Khasi (Bodo)</option>
+      </select>
+
+      <button id="btnTriggerSOS" class="btn-primary" style="padding: 10px 22px; font-size: 0.8rem;">
+        🚨 <span data-i18n="hero_btn_sos">EMERGENCY SOS</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section inspired by UI.png -->
+  <section class="hero-container" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge-pill">
+        <span class="pulse-dot"></span>
+        <span data-i18n="hero_badge">REAL-TIME ST-GNN RISK ENGINE • NORTH EAST INDIA</span>
+      </div>
+
+      <h1 class="hero-title" data-i18n="hero_title">
+        ADVANCING DISASTER MONITORING & EARLY WARNING FOR A SAFER FUTURE
+      </h1>
+
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        AI-Powered Real-Time Landslide Hazard Prediction, Earthquake Telemetry & SOS Emergency Dispatch for the North Eastern Region.
+      </p>
+
+      <div class="hero-actions">
+        <button onclick="document.getElementById('btnTriggerSOS').click()" class="btn-primary">
+          🚨 <span data-i18n="hero_btn_sos">EMERGENCY SOS</span>
+        </button>
+        <a href="#community" class="btn-secondary" style="text-decoration: none;">
+          📝 <span data-i18n="hero_btn_report">REPORT DISASTER</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- UI.png Floating Scroll Arrow Button -->
+    <a href="#telemetry" class="hero-scroll-btn" title="Scroll to Telemetry">
+      ↓
+    </a>
+  </section>
+
+  <!-- Real-Time Statistics Counter Banner -->
+  <div class="stats-banner">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val highlight" id="statActiveStations">24</div>
+        <div class="stat-label" data-i18n="stat_active_stations">Active Edge Stations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statRiskCorridors">6</div>
+        <div class="stat-label" data-i18n="stat_risk_corridors">High Risk Corridors</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val highlight" id="statReportsCount">4</div>
+        <div class="stat-label" data-i18n="stat_reports_count">Citizen Reports Stored</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statLeadTime">7.5 Hours</div>
+        <div class="stat-label" data-i18n="stat_lead_time">Avg Evacuation Lead Time</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Earthquake & Landslide AI Telemetry Section -->
+  <section class="section-wrapper" id="telemetry">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="sensor_title">AI Risk Engine & Live Sensor Telemetry</h2>
+      <p class="section-sub" data-i18n="sensor_sub">
+        Real-time ground metrics from solar-powered IoT edge nodes (Piezometers, Tiltmeters, Accelerometers) across high-risk NER corridors.
+      </p>
+      
+      <!-- Interactive Simulation Control Toolbar -->
+      <div class="simulation-toolbar">
+        <button id="btnSimRain" class="btn-sim">🌧️ <span data-i18n="sim_heavy_rain">Simulate Rain Storm</span></button>
+        <button id="btnSimTremor" class="btn-sim">💥 <span data-i18n="sim_tremor">Simulate Seismic Tremor</span></button>
+        <button id="btnSimReset" class="btn-sim" style="background: rgba(255,255,255,0.05); color: #fff;">🔄 <span data-i18n="sim_reset">Reset Telemetry</span></button>
+      </div>
+    </div>
+
+    <div class="telemetry-grid" id="telemetryGrid">
+      <!-- Sensor cards loaded dynamically by app.js -->
+    </div>
+  </section>
+
+  <!-- Interactive Regional Hazard Map Section -->
+  <section class="section-wrapper" id="mapSection">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="map_title">North East Regional Risk Radar & Live Map</h2>
+      <p class="section-sub" data-i18n="map_sub">
+        Interactive GIS data fusion: IoT station telemetries, ISRO Sentinel-1 InSAR displacement maps, and citizen-reported natural disasters.
+      </p>
+    </div>
+
+    <div class="map-card">
+      <div id="leafletMap"></div>
+    </div>
+  </section>
+
+  <!-- Community Disaster Incident Hub (Store & Display User Info) -->
+  <section class="section-wrapper" id="community">
+    <div class="section-header">
+      <h2 class="section-title" data-i18n="community_title">Community Disaster Incident Hub</h2>
+      <p class="section-sub" data-i18n="community_sub">
+        Inform about landslides, rockfalls, or earthquake damage to instantly alert nearby citizens, NDRF rescue teams, and BRO patrol.
+      </p>
+    </div>
+
+    <div class="community-layout">
+      <!-- Submission Form -->
+      <div class="form-card">
+        <h3 style="margin-bottom: 20px; font-weight: 700; color: #fff;" data-i18n="form_heading">
+          Report a Natural Disaster Incident
+        </h3>
+
+        <form id="disasterReportForm">
+          <div class="form-group">
+            <label data-i18n="label_disaster_type">Hazard / Disaster Type</label>
+            <select id="disasterType" class="form-control" required>
+              <option value="Landslide" data-i18n="type_landslide">Landslide / Slope Collapse</option>
+              <option value="Earthquake Damage" data-i18n="type_earthquake">Earthquake Structural Damage</option>
+              <option value="Rockfall" data-i18n="type_rockfall">Rockfall / Falling Boulders</option>
+              <option value="Flash Flood" data-i18n="type_flood">Flash Flood / Mudflow</option>
+              <option value="Road Blockage" data-i18n="type_blockage">Road Corridor Blockage</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Incident Title</label>
+            <input type="text" id="incidentTitle" class="form-control" placeholder="e.g., Major Landslide Near Sonapur Bridge" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label data-i18n="label_location">Location / Corridor</label>
+              <input type="text" id="locationName" class="form-control" placeholder="e.g., NH-44 KM 82" required>
+            </div>
+            <div class="form-group">
+              <label data-i18n="label_state">State</label>
+              <select id="stateSelect" class="form-control">
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Assam">Assam</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Tripura">Tripura</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label data-i18n="label_severity">Severity Level</label>
+              <select id="severitySelect" class="form-control">
+                <option value="HIGH">HIGH (Road Partial Blockage)</option>
+                <option value="CRITICAL">CRITICAL (Total Blockage / Rescue Needed)</option>
+                <option value="MEDIUM">MEDIUM (Caution / Slippage)</option>
+                <option value="LOW">LOW (Minor Debris)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="label_reporter">Your Name & Contact</label>
+              <input type="text" id="reporterName" class="form-control" placeholder="e.g., Tashi Dorjee (+91 98000...)">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="label_desc">Detailed Description</label>
+            <textarea id="incidentDesc" class="form-control" rows="3" placeholder="Describe the disaster condition, debris size, casualties or trapped vehicles..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="label_image">Photo Preview / Image URL</label>
+            <input type="text" id="imageUrl" class="form-control" placeholder="https://images.unsplash.com/... or paste image URL">
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; border-radius: 12px;" data-i18n="btn_submit_report">
+            Submit Disaster Report to Public Map
+          </button>
+        </form>
+      </div>
+
+      <!-- Public Live Feed Wall -->
+      <div class="feed-card">
+        <h3 style="margin-bottom: 20px; font-weight: 700; color: #fff;" data-i18n="feed_heading">
+          Live User Reported Incidents
+        </h3>
+
+        <div class="feed-list" id="communityFeedList">
+          <!-- Feed items rendered dynamically by app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISRO & Satellite Data Integration Section -->
+  <section class="section-wrapper" id="isroSection">
+    <div class="section-header">
+      <h2 class="section-title">ISRO Bhuvan & Copernicus InSAR Integration</h2>
+      <p class="section-sub">
+        Combining ground-based LoRa edge sensors with spaceborne synthetic aperture radar (Sentinel-1) for mm-level slope deformation tracking.
+      </p>
+    </div>
+
+    <div class="stat-card" style="text-align: left; padding: 32px; border-color: var(--border-glow);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: center;">
+        <div>
+          <h3 style="color: var(--primary-glow); font-size: 1.3rem; margin-bottom: 12px;">
+            🛰️ Spaceborne Radar Displacement Heatmap
+          </h3>
+          <p style="color: var(--text-sub); font-size: 0.95rem; margin-bottom: 16px;">
+            GEOVISION ingests ISRO Bhuvan Geo-Disaster services and Sentinel-1 InSAR data to automatically map high-slope velocity anomalies across 1,400+ km of North-Eastern highways.
+          </p>
+          <ul style="color: var(--text-muted); font-size: 0.88rem; list-style-position: inside; display: flex; flex-direction: column; gap: 8px;">
+            <li>✔ 12-Day Orbital InSAR Interferogram Fusion</li>
+            <li>✔ Physics-Informed Graph Neural Network (ST-GNN) Model</li>
+            <li>✔ Offline LoRa Mesh Alert Redundancy during cellular grid failures</li>
+          </ul>
+        </div>
+        <div style="background: rgba(0,0,0,0.4); border-radius: 12px; padding: 20px; border: 1px solid var(--border-light);">
+          <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">
+            Live InSAR Orbit Telemetry
+          </div>
+          <div style="font-family: monospace; font-size: 0.9rem; color: var(--primary-glow);">
+            SAT: Sentinel-1B / ISRO NISAR<br>
+            PASS: Descending Track 136<br>
+            COHERENCE INDEX: 0.941<br>
+            MAX VELOCITY: -14.2 mm/month<br>
+            STATUS: ACTIVE MONITORING
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOS Emergency Dispatch Modal -->
+  <div class="modal-overlay" id="sosModal">
+    <div class="sos-modal-content">
+      <button class="modal-close-btn" id="closeSosModal">&times;</button>
+      
+      <div class="sos-beacon-ring">
+        <span style="font-size: 2.5rem;">🚨</span>
+      </div>
+
+      <h2 style="color: #fff; font-size: 1.6rem; font-weight: 800; margin-bottom: 12px;" data-i18n="sos_modal_title">
+        DISASTER SOS EMERGENCY DISPATCH
+      </h2>
+
+      <p style="color: var(--text-sub); font-size: 0.92rem; margin-bottom: 24px;" data-i18n="sos_warning_text">
+        Activating SOS will dispatch your exact GPS coordinates to the NDRF Control Room, State Disaster Authority, and sound localized sirens.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;">
+        <button id="btnToggleSiren" onclick="toggleSiren()" class="btn-secondary" style="border-color: var(--danger-crimson); color: var(--danger-crimson);">
+          🔊 <span data-i18n="btn_sound_siren">SOUND EMERGENCY SIREN</span>
+        </button>
+
+        <button onclick="handleDispatchSOS()" class="btn-primary" style="padding: 18px 24px; font-size: 1rem;">
+          📡 <span data-i18n="btn_dispatch_sos">SEND SOS DISTRESS ALERT</span>
+        </button>
+      </div>
+
+      <div id="sosStatusMsg" style="display: none; padding: 12px; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success-emerald); color: var(--success-emerald); border-radius: 8px; font-size: 0.88rem; font-weight: 600;"></div>
+
+      <div style="margin-top: 24px; text-align: left; background: rgba(0,0,0,0.3); padding: 16px; border-radius: 12px; border: 1px solid var(--border-light);">
+        <h4 style="color: var(--text-sub); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px;" data-i18n="helplines_heading">
+          Emergency Helpline Numbers (NER)
+        </h4>
+        <div style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="ndrf_line">NDRF Helpline: 1078 / +91 11 24363260</div>
+        <div style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="disaster_line">State Emergency Operation Centre: 1070</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div style="margin-bottom: 8px; font-weight: 700; color: #fff; letter-spacing: 0.1em;">
+      GEOVISION • SMART INDIA HACKATHON 2026 (SIH26001)
+    </div>
+    <div>
+      AI-Based Early Warning, Earthquake Telemetry & Landslide Monitoring System for North Eastern Region
+    </div>
+  </footer>
+
+  <!-- Leaflet GIS Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Application Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
