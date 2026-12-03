@@ -11,8 +11,6 @@
 
 It combines IoT telemetry, spatial-temporal graph neural networks (ST-GNN), satellite radar displacement data, crowd-sourced citizen hazard reporting, and multi-channel SOS alert dispatch to provide a **6–12 hour lead time prior to slope failure**.
 
-![GEOVISION Interface](UI.png)
-
 ---
 
 ## ✨ Key Features
